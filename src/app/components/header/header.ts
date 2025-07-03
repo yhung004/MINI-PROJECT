@@ -1,0 +1,15 @@
+import { Component } from '@angular/core';
+import { Search } from '../search/search';
+import { Lost } from '../lost/lost';
+import { Found } from "../found/found";
+import { Login } from '../login/login';
+
+@Component({
+  selector: 'app-header',
+  imports: [Search, Lost, Found,Login],
+  templateUrl: './header.html',
+  styleUrl: './header.css'
+})
+export class Header {
+
+}
