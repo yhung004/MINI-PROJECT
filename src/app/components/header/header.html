@@ -1,10 +1,11 @@
-<div class="flex justify-between px-4 py-3 bg-gray-100">
-    <span class="font-bold">Campus Lost &amp; Found</span>
-    
+<router-outlet></router-outlet>
+<div class="flex justify-between px-4 py-3 bg-black items-center">    
+    <span class="font-bold text-xl text-white">Campus Lost &amp; Found</span>
     <div class="flex justify-between w-120">
     <app-search/>
-    <app-lost/>
-    <app-found/>
+    <app-lost label = "+ Report Lost"/>
+    <app-found label = "+ Report Found"/>
     <app-login label="Login"/>
     </div>
 </div>
+

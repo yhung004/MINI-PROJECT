@@ -1,11 +1,12 @@
-import { Component } from '@angular/core';
+import { Component, input } from '@angular/core';
+import { RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-found',
-  imports: [],
+  imports: [RouterLink],
   templateUrl: './found.html',
   styleUrl: './found.css'
 })
 export class Found {
-
+  label = input<string>('');
 }

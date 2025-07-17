@@ -3,13 +3,14 @@ import { Search } from '../search/search';
 import { Lost } from '../lost/lost';
 import { Found } from "../found/found";
 import { Login } from '../login/login';
+import { RouterOutlet } from '@angular/router';
 
 @Component({
   selector: 'app-header',
-  imports: [Search, Lost, Found,Login],
+  imports: [Search, Lost, Found,Login, RouterOutlet],
   templateUrl: './header.html',
   styleUrl: './header.css'
 })
 export class Header {
-
+  showButton = true;
 }
