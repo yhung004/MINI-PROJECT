@@ -1,3 +1,5 @@
+
+<div class="min-h-screen bg-gradient-to-br from-red-50 to-orange-100">
 <nav class="bg-white shadow-lg border-b border-red-100" >
     <div class="max-w-7xl mx-auto px-4.sm:px-6.lg:px-8 flex justify-between items-center h-16">
         <app-back-button class=" text-red-700  hover:text-red-900"/>
@@ -5,4 +7,54 @@
         <div></div>
     </div>
 </nav>
-<router-outlet/>
+
+    <div class="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 py-8 ">
+        <div class="rounded-lg text-card-foreground shadow-xl border-0 bg-white/90 backdrop-blur-sm">
+            <div class="flex flex-col space-y-1.5 p-6 text-center pb-6">
+                <h2 class="tracking-tight text-3xl font-bold text-red-900 flex items-center justify-center">Report Lost Item</h2>
+                <p class="text-red-700 mt-2">Help reunite someone with their lost item by posting what you found</p>
+            </div>
+            
+                <form action="" class="p-6 pt-0 space-y-6">
+                    <div class="space-y-2">
+                        <label for="" class="text-sm leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70 text-red-900 font-medium">Item Title *</label>
+                        <input type="text" class="flex h-10 w-full rounded-md border bg-background px-3 py-2 text-base ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 md:text-sm border-red-200 focus:border-red-500" placeholder="e.g., iPhone 14, Red Backpack, etc." required>
+                    </div>
+                    <div class="space-y-2">
+                        <label for="Description" class="text-sm leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70 text-red-900 font-medium"> Description *</label>
+                        <input type="textarea" class="w-full px-3 py-2 border border-red-200 rounded-md focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-red-500" placeholder="Describe the item in detail including color, size, brand, any distinctive features or markings..." required/>
+                    </div>
+                    <div class="space-y-2">
+                        <label for="location" class="text-sm leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70 text-red-900 font-medium flex items-center"> Where you found it *</label>
+                        <input type="text" class="flex h-10 w-full rounded-md border bg-background px-3 py-2 text-base ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 md:text-sm border-red-200 focus:border-red-500" placeholder="e.g., Library, Cafeteria, Parking Lot, etc." required > 
+                    </div>
+                    <div class="space-y-2">
+                        <label for="date" class="text-sm leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70 text-red-900 font-medium flex items-center"> Date Found *</label>
+                        <input type="date" class="flex h-10 w-full rounded-md border bg-background px-3 py-2 text-base ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 md:text-sm border-red-200 focus:border-red-500" required >
+                    </div>
+        
+                    <div class="space-y-2">
+                        <label for="contact" class="text-sm leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70 text-red-900 font-medium"> Contact Information (Optional)</label>
+                        <input type="text" class="flex h-10 w-full rounded-md border bg-background px-3 py-2 text-base ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 md:text-sm border-red-200 focus:border-red-500" placeholder="Email or phone number for direct contact" required >
+                        <p class="text-sm text-red-600">Leave empty to use messaging system only</p>
+                    </div>
+                    <div class="space-y-2">
+                        <label for="" class="text-sm leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70 text-red-900 font-medium flex items-center">Upload Photo (Recommended)</label>
+                    </div>
+                    <div class="space-y-2 border-2 border-dashed border-red-300 rounded-lg p-6 text-center hover:border-red-400 transition-colors">
+                        <p class="text-red-600">Click to upload image</p>
+                        <p class="text-sm text-red-500 mt-1">PNG,JPG up to 100MB</p>
+                    </div>
+                    <div class="bg-red-50 border border-red-200 rounded-lg p-4">
+                        <h4 class="font-medium text-red-900 mb-2">Security Note:</h4>
+                        <p class="text-sm text-red-700">For security reasons, we recommend not including full identifying information in the description. Ask potential owners to verify ownership by describing unique features.</p>
+                    </div>
+                    <button type="submit" class="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 h-10 px-4 w-full bg-red-600 hover:bg-red-700 text-white py-3 text-lg font-medium hover:cursor-pointer">
+                        Report Found Item
+                    </button>
+                </form>
+        
+        </div>
+        </div>
+</div>
+    

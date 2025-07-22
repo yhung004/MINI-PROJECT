@@ -1,0 +1,23 @@
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+
+import { CreateaccountPage } from './createaccount-page';
+
+describe('CreateaccountPage', () => {
+  let component: CreateaccountPage;
+  let fixture: ComponentFixture<CreateaccountPage>;
+
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [CreateaccountPage]
+    })
+    .compileComponents();
+
+    fixture = TestBed.createComponent(CreateaccountPage);
+    component = fixture.componentInstance;
+    fixture.detectChanges();
+  });
+
+  it('should create', () => {
+    expect(component).toBeTruthy();
+  });
+});
