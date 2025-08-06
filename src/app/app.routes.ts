@@ -8,7 +8,9 @@ import { MainDashboard } from './pages/main-dashboard/main-dashboard';
 import { CreateaccountPage } from './pages/createaccount-page/createaccount-page';
 import { ForgetpasswordPage } from './pages/forgetpassword-page/forgetpassword-page';
 import { ForgetpasswordNumber } from './pages/forgetpassword-number/forgetpassword-number';
-
+import { MyListedItems } from './components/my-listed-items/my-listed-items';
+import { Messages } from './components/messages/messages';
+import { AdminDashboard } from './components/admin-dashboard/admin-dashboard';
 
 
 export const routes: Routes = [
@@ -48,5 +50,18 @@ export const routes: Routes = [
     {
         path:'forget_number',
         component:ForgetpasswordNumber
+    },
+    {
+        path:'my_items',
+        component:MyListedItems
+    },
+    {
+        path:'messages',
+        component:Messages
+    },
+    {
+        path:'admin',
+        component:AdminDashboard
     }
 ];
+

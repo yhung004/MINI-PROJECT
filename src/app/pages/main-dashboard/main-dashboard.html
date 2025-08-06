@@ -2,24 +2,121 @@
     <div class="flex justify-between px-4 py-3 bg-black items-center">    
         <span class="font-bold text-xl text-white">Campus Lost &amp; Found</span>
         <div class="flex justify-between w-120">
-            <app-search/>
-            <app-lost routerLink="/reportl" label = "+ Report Lost"/>
-            <app-found routerLink="/reportf" label = "+ Report Found"/>
+            <div class="Profile text-white">
+                Profile is displayed here
+            </div>
             <app-login routerLink="" label="LogOut"/>
         </div>
     </div>
     <div class="max-w-7xl-mx-auto  px-40 py-15">
         <div class="text-center mb-12">
-            <h2 class="text-4xl font-bold text-blue-900 md-4 ">Lost Something? Found Something?</h2>
-            <p class="text-2xl text-blue-700 mb-8 max-w-3xl.mx-auto ">Connect with your campus community to renuite lost items with their owners. Report lost items or help others by posting found items</p>
-            <div class="flex justify-center space-x-4">
-                <app-lost routerLink="/reportl" label = "+ I Lost Something"/>
-                <app-found routerLink="/reportf" label = "+ I Found Something"/>
+            <h2 class="text-4xl font-bold text-blue-900 md-4 ">Welcome Back!</h2>
+            <p class="text-2xl text-blue-700 mb-8 max-w-3xl.mx-auto "> Manage your lost and found items, check messages, and help others in the campus community</p>
+            <section class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                <a routerLink="/reportl">
+                    <div class="rounded-lg border bg-card text-card-foreground shadow-sm hover:shadow-xl transition-all duration-300 cursor-pointer bg-gradient-to-br from-red-50 to-pink-50 border-red-200 hover:scale-105">
+                        <div class="p-6 text-center">
+                           <i class="fas fa-box-open text-red-500 text-4xl items-center justify-center mx-auto mb-4"></i>
+                            <h3 class="text-lg font-semibold text-red-900 mb-2">Report Lost Item</h3>
+                            <p class="text-red-700 text-sm">Lost something? Let others help you find it</p>  
+                        </div>
+                    </div>
+                  </a>
+                  <!--Second-->
+                  <a routerLink="/reportf">
+                    <div class="rounded-lg border bg-card text-card-foreground shadow-sm hover:shadow-xl transition-all duration-300 cursor-pointer bg-gradient-to-br from-green-50 to-emerald-50 border-green-200 hover:scale-105">
+                        <div class="p-6 text-center">
+                           <i class="fas fa-plus  text-green-500 text-4xl items-center justify-center mx-auto mb-4"></i>
+                            <h3 class="text-lg font-semibold text-green-900 mb-2">Report Found Item</h3>
+                            <p class="text-green-700 text-sm">Found something? Help return to it's owner</p>  
+                        </div>
+                    </div>
+                  </a>
+                  <!--Third-->
+                <a routerLink="/search-page">
+                <div class="rounded-lg border bg-card text-card-foreground shadow-sm hover:shadow-xl transition-all duration-300 cursor-pointer bg-gradient-to-br from-blue-50 to-indigo-50 border-blue-200 hover:scale-105">
+                    <div class="p-6 text-center">
+                       <i class="fas fa-search  text-blue-500 text-4xl items-center justify-center mx-auto mb-4"></i>
+                        <h3 class="text-lg font-semibold text-blue-900 mb-2">Search</h3>
+                        <p class="text-blue-700 text-sm">Find lost and found items</p>  
+                    </div>
+                </div>
+              </a>
+            </section>
+        </div>
+        <!--Upload Section/Containing -->
+        <section class="w-full">
+            <div class="h-10 items-center justify-center rounded-md p-1 text-muted-foreground grid w-full grid-cols-3 bg-white/60 backdrop-blur-sm">
+                <button type="button" (click)="setTab('all-items')" 
+                [ngClass]="{ 'boder-2': activeTab === 'all-items'}" >All Items</button>
+
+                <button type="button" (click)="setTab('my-items')" 
+                [ngClass]="{ 'boder-2': activeTab === 'my-items'}">My Items</button>
+
+                <button type="button" (click)="setTab('messages')" 
+                [ngClass]="{ 'boder-2': activeTab === 'messages'}">Messsages</button>
+            </div>
+            <div class="mt-2 ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 space-y-6" *ngIf="activeTab === 'all-items'">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <div class="rounded-lg border text-card-foreground shadow-sm bg-white/60 backdrop-blur-sm border-red-100">
+                        <div class="flex flex-col space-y-1.5 p-6 bg-gradient-to-r from-red-500 to-pink-500 text-white rounded-t-lg">
+                            <h3 class="text-2xl font-semibold leading-none tracking-tight">       All Lost Items    </h3>
+                            <p class="text-sm text-green-100">Items reported as lost</p>
+                        </div>
+                        <div class="space-y-4 p-6">
+                            This is where the items will appear at after receiving data from the backend
+                        </div>
+                    </div>
+            
+                    <div class="rounded-lg border text-card-foreground shadow-sm bg-white/60 backdrop-blur-sm border-green-100">
+                        <div class="flex flex-col space-y-1.5 p-6 bg-gradient-to-r from-green-500 to-emerald-500 text-white rounded-t-lg">
+                            <h3 class="text-2xl font-semibold leading-none tracking-tight"> All Found Items</h3>
+                            <p class="text-sm text-green-100">Items reported as found</p>
+                        </div>
+                        <div class="space-y-4 p-6">
+                            This is where the items will appear at after receiving data from the backend
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="mt-2 ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 space-y-6" *ngIf="activeTab ==='my-items' ">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <div class="rounded-lg border text-card-foreground shadow-sm bg-white/60 backdrop-blur-sm border-red-100">
+                        <div class="flex flex-col space-y-1.5 p-6 bg-gradient-to-r from-red-500 to-pink-500 text-white rounded-t-lg">
+                            <h3 class="text-2xl font-semibold leading-none tracking-tight">My Lost Items    </h3>
+                            <p class="text-sm text-green-100">Items you have reported as lost</p>
+                        </div>
+                        <div class="space-y-4 p-6">
+                            This is where the items will appear at after receiving data from the backend
+                        </div>
+                    </div>
+            
+                    <div class="rounded-lg border text-card-foreground shadow-sm bg-white/60 backdrop-blur-sm border-green-100">
+                        <div class="flex flex-col space-y-1.5 p-6 bg-gradient-to-r from-green-500 to-emerald-500 text-white rounded-t-lg">
+                            <h3 class="text-2xl font-semibold leading-none tracking-tight">My Found Items</h3>
+                            <p class="text-sm text-green-100">Items you have reported as found</p>
+                        </div>
+                        <div class="space-y-4 p-6">
+                            This is where the items will appear at after receiving data from the backend
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!--Message Section-->
+        <div class="mt-2 ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 space-y-4" *ngIf="activeTab ==='messages'">
+            <div class="rounded-lg border text-card-foreground shadow-sm bg-white/60 backdrop-blur-sm border-indigo-100">
+                <div class="flex flex-col space-y-1.5 p-6 bg-gradient-to-r from-indigo-500 to-purple-500 text-white rounded-t-lg">
+                    <h3> 
+                        <i class="fa fa-commenting" arial-hidden="true"></i>
+                        Messages</h3>
+                    <p>Conversations about your lost and found items</p>
+                </div>
+                <div class="space-y-4 p-6">
+                    Where the message box will be created at
+                </div>
             </div>
         </div>
-        <div>
-            <!--For the uploads, two grids will be created over here-->
-        </div>
+        </section>
     </div>
 
 

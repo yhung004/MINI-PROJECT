@@ -14,18 +14,19 @@
        <div class="p-6 pt-0">
 
         <!--Form starts over here-->
-        <form action="" class="space-y-4">
+        <form (ngSubmit)="login()" class="space-y-4">
             <div class="space-y-2">
                 <label for="" class="text-sm leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70 text-blue-900 font-medium">Email Address *</label>
-                <input type="email" class="flex h-10 w-full rounded-md border bg-background px-3 py-2 text-base ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 md:text-sm border-blue-200 focus:border-blue-500" placeholder="Enter your email address"  required>
+                <input [(ngModel)]="email" name="email" type="email" class="flex h-10 w-full rounded-md border bg-background px-3 py-2 text-base ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 md:text-sm border-blue-200 focus:border-blue-500" placeholder="Enter your email address"  required>
             </div>
             <div class="space-y-2">
                 <label for="" class="text-sm leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70 text-blue-900 font-medium">Password *</label>
-                <input type="password" class="flex h-10 w-full rounded-md border bg-background px-3 py-2 text-base ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 md:text-sm border-blue-200 focus:border-blue-500" required placeholder="Enter your password">
+                <input [(ngModel)]="password" name="password" type="password" class="flex h-10 w-full rounded-md border bg-background px-3 py-2 text-base ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 md:text-sm border-blue-200 focus:border-blue-500" required placeholder="Enter your password">
             </div>
-            <button class="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 h-10 px-4 w-full bg-blue-600 hover:bg-blue-700 text-white py-3 text-lg font-medium hover:cursor-pointer" type="submit" routerLink="/signin">
+            <button class="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 h-10 px-4 w-full bg-blue-600 hover:bg-blue-700 text-white py-3 text-lg font-medium hover:cursor-pointer" type="submit">
                 Sign In
             </button>
+            <div *ngIf="error" style="color:red">{{ error }}</div>
         </form>
         <div class="mt-6 text-center space-y-2">
             <p class="text-blue-700">Don't have an account?</p>
