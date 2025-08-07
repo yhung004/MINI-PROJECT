@@ -10,7 +10,8 @@ import { ForgetpasswordPage } from './pages/forgetpassword-page/forgetpassword-p
 import { ForgetpasswordNumber } from './pages/forgetpassword-number/forgetpassword-number';
 import { MyListedItems } from './components/my-listed-items/my-listed-items';
 import { Messages } from './components/messages/messages';
-import { AdminDashboard } from './components/admin-dashboard/admin-dashboard';
+import { ControlRoom } from './components/control-room/control-room';
+
 
 
 export const routes: Routes = [
@@ -36,6 +37,10 @@ export const routes: Routes = [
         component:LoginPage
     },
     {
+        path:'signinn',
+        component:ControlRoom
+    },
+    {
         path:'signin',
         component:MainDashboard
     },
@@ -59,9 +64,6 @@ export const routes: Routes = [
         path:'messages',
         component:Messages
     },
-    {
-        path:'admin',
-        component:AdminDashboard
-    }
+    
 ];
 

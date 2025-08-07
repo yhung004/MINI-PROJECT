@@ -1,0 +1,32 @@
+<div class="p-6">
+    <h1 class="text-2xl font-bold mb-4">Admin Dashboard</h1>
+  
+    <!-- Stats -->
+    <div class="grid grid-cols-2 md:grid-cols-3 gap-4 mb-8">
+      <div class="bg-white p-4 rounded shadow">Total Users: {{ stats.totalUsers }}</div>
+      <div class="bg-white p-4 rounded shadow">Lost Items: {{ stats.lostItems }}</div>
+      <div class="bg-white p-4 rounded shadow">Found Items: {{ stats.foundItems }}</div>
+      <div class="bg-white p-4 rounded shadow">Reports Today: {{ stats.today }}</div>
+      <div class="bg-white p-4 rounded shadow">This Week: {{ stats.thisWeek }}</div>
+      <div class="bg-white p-4 rounded shadow">This Month: {{ stats.thisMonth }}</div>
+    </div>
+  
+    <!-- Reports -->
+    <div>
+      <h2 class="text-xl font-semibold mb-4">Pending Reports</h2>
+      <div *ngFor="let report of reports" class="bg-white rounded shadow mb-4 p-4" [class.opacity-50]="report.approved">
+        <img *ngIf="report.imageUrl" [src]="report.imageUrl" alt="Item" class="w-full max-w-xs mb-2" />
+        <p><strong>Title:</strong> {{ report.title }}</p>
+        <p><strong>Description:</strong> {{ report.description }}</p>
+        <p><strong>Type:</strong> {{ report.type }}</p>
+        <p><strong>Date:</strong> {{ report.dateReported | date }}</p>
+        <p><strong>Status:</strong> {{ report.approved ? 'Approved' : 'Pending' }}</p>
+  
+        <div class="mt-2 space-x-2" *ngIf="!report.approved">
+          <button (click)="approveReport(report.id)" class="bg-green-600 text-white px-3 py-1 rounded">Approve</button>
+          <button (click)="rejectReport(report.id)" class="bg-red-600 text-white px-3 py-1 rounded">Reject</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  
