@@ -1,6 +1,4 @@
 import { Component, OnInit } from '@angular/core';
-import { Lost } from '../../components/lost/lost';
-import { Found } from '../../components/found/found';
 import { Login } from '../../components/login/login';
 import { Search } from '../../components/search/search';
 import { RouterLink, RouterOutlet } from '@angular/router';
@@ -10,7 +8,7 @@ import { LocalStorage } from '../../services/local-storage';// Adjust path
 
 @Component({
   selector: 'app-main-dashboard',
-  imports: [Lost, Found, Login, RouterLink, RouterOutlet, CommonModule],
+  imports: [ Login, RouterLink, RouterOutlet, CommonModule],
   templateUrl: './main-dashboard.html',
   styleUrls: ['./main-dashboard.css']
 })
