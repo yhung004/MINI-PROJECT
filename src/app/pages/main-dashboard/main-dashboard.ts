@@ -1,14 +1,15 @@
 import { Component, OnInit } from '@angular/core';
-import { Login } from '../../components/login/login';
 import { Search } from '../../components/search/search';
-import { RouterLink, RouterOutlet } from '@angular/router';
+import { Router, RouterLink, RouterOutlet } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { ItemReport } from '../../interfaces/item-report';
-import { LocalStorage } from '../../services/local-storage';// Adjust path
+import { LocalStorageService } from '../../services/local-storage';
+import { UsersInterface } from '../../interfaces/users-interface';
+import { EditProfile } from "../../components/edit-profile/edit-profile";
 
 @Component({
   selector: 'app-main-dashboard',
-  imports: [ Login, RouterLink, RouterOutlet, CommonModule],
+  imports: [RouterLink, RouterOutlet, CommonModule, Search, EditProfile],
   templateUrl: './main-dashboard.html',
   styleUrls: ['./main-dashboard.css']
 })
@@ -16,12 +17,13 @@ export class MainDashboard implements OnInit {
   activeTab: string = 'all-items';
   approvedReports: ItemReport[] = [];
 
-  constructor(private storageService: LocalStorage) {}
+  constructor(private storageService: LocalStorageService) {}
 
   ngOnInit(): void {
     const reports = this.storageService.getData<ItemReport[]>('itemReports') || [];
-    this.approvedReports = reports.filter(report => report.approved);
+    this.approvedReports = reports.filter((report: ItemReport) => report.approved);
   }
+
 
   setTab(tab: string) {
     this.activeTab = tab;
@@ -29,4 +31,5 @@ export class MainDashboard implements OnInit {
   clearAll(): void {
     localStorage.clear();
   }
+
 }

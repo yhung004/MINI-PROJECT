@@ -6,6 +6,7 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 
 
+
 @Component({
   selector: 'app-login-page',
   imports: [BackButton,FormsModule,CommonModule,],
@@ -35,6 +36,9 @@ login() {
 CreateaccountPage(){
   this.router.navigate(['/create_account']);
 }
+
+
+
 
 }
 

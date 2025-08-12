@@ -11,6 +11,8 @@ import { ForgetpasswordNumber } from './pages/forgetpassword-number/forgetpasswo
 import { MyListedItems } from './components/my-listed-items/my-listed-items';
 import { Messages } from './components/messages/messages';
 import { ControlRoom } from './components/control-room/control-room';
+import { EditProfilePage } from './pages/edit-profile-page/edit-profile-page';
+
 
 
 
@@ -64,6 +66,10 @@ export const routes: Routes = [
         path:'messages',
         component:Messages
     },
-    
+    {
+        path:'profile-edit',
+        component:EditProfilePage
+    },
+  
 ];
 

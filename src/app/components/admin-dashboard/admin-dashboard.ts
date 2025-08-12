@@ -3,11 +3,11 @@ import { Auth } from '../../services/auth';
 import { ItemReport } from '../../interfaces/item-report';
 import { UsersInterface } from '../../interfaces/users-interface';
 import { FormsModule } from '@angular/forms';
-import { BrowserModule } from '@angular/platform-browser';
+import { CommonModule } from '@angular/common';
 
 @Component({
   selector: 'app-admin-dashboard',
-  imports: [ FormsModule,BrowserModule],
+  imports: [ FormsModule,CommonModule],
   templateUrl: './admin-dashboard.html',
   styleUrl: './admin-dashboard.css'
 })
