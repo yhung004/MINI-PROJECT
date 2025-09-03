@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import { BackButton } from '../../components/back-button/back-button';
 import { Auth } from '../../services/auth';
-import{Router} from '@angular/router';
+import{Router,RouterLink} from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 
@@ -9,7 +9,7 @@ import { FormsModule } from '@angular/forms';
 
 @Component({
   selector: 'app-login-page',
-  imports: [BackButton,FormsModule,CommonModule,],
+  imports: [BackButton,FormsModule,CommonModule,RouterLink],
   templateUrl: './login-page.html',
   styleUrl: './login-page.css'
 })

@@ -57,9 +57,11 @@
               </a>
             </section>
         </div>
+
+
         <!--Upload Section/Containing -->
         <section class="w-full">
-            <div class="h-10 items-center justify-center rounded-md p-1 text-muted-foreground grid w-full grid-cols-2 bg-white/60 backdrop-blur-sm">
+            <div class="h-10 items-center justify-center rounded-md p-1 text-muted-foreground grid w-full grid-cols-1 bg-white/60 backdrop-blur-sm">
   <button type="button"
           (click)="setTab('all-items')"
           [ngClass]="{
@@ -69,27 +71,17 @@
           class="w-full h-full rounded-md transition-colors">
     All Items
   </button>
-
-  <button type="button"
-          (click)="setTab('messages')"
-          [ngClass]="{
-            'bg-blue-500 text-white font-semibold': activeTab === 'messages',
-            'bg-transparent text-gray-700': activeTab !== 'messages'
-          }"
-          class="w-full h-full rounded-md transition-colors">
-    Messages
-  </button>
 </div>
+
 
             <div class="mt-2 ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 space-y-6" *ngIf="activeTab === 'all-items'">
                 <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
                     <div class="rounded-lg border text-card-foreground shadow-sm bg-white/60 backdrop-blur-sm border-red-100">
-                        <div class="flex flex-col space-y-1.5 p-6 bg-gradient-to-r from-red-500 to-pink-500 text-white rounded-t-lg">
+                        
+                      <div class="flex flex-col space-y-1.5 p-6 bg-gradient-to-r from-red-500 to-pink-500 text-white rounded-t-lg">
                             <h3 class="text-2xl font-semibold leading-none tracking-tight">       All Lost Items    </h3>
                             <p class="text-sm text-green-100">Items reported as lost</p>
                         </div>
-
-
 
                         <div *ngFor="let report of approvedReports" class="px-2 py-1">
                             <div *ngIf="report.type === 'lost'" 
@@ -99,7 +91,7 @@
                                 <div class="flex-1 pr-4">
                                   <h3 class="font-semibold text-red-900 mb-1">{{ report.title }}</h3>
                                   <p class="text-sm text-gray-600 mb-2">{{ report.description }}</p>
-                          
+                            
                                   <!-- Date -->
                                   <div class="text-xs text-gray-500">
                                     <strong>Date Reported:</strong> {{ report.dateReported | date:'mediumDate' }}
@@ -109,13 +101,17 @@
                                   <div class="text-xs text-gray-500">
                                     <strong>Location:</strong> {{ report.location }}
                                   </div>
-                          
+                          <!--Contact -->
+                          <div class="text-xs text-gray-500">
+                            <strong>Contact:</strong> {{ report.contactInfo }}
+                          </div>
                                   <!-- Status Button -->
                                   <button 
                                     class="mt-3 px-3 py-1 rounded-full text-white text-sm"
                                     [ngClass]="report.approved ? 'bg-green-500' : 'bg-yellow-500'">
                                     {{ report.approved ? 'Approved' : 'Pending' }}
                                   </button>
+                                  <button *ngIf="report.solved" class="bg-red-500 text-white px-3 py-1 rounded-full text-sm"> Solved </button>
                                 </div>
                           
                                 <!-- Right side: image -->
@@ -133,6 +129,7 @@
                             <h3 class="text-2xl font-semibold leading-none tracking-tight"> All Found Items</h3>
                             <p class="text-sm text-green-100">Items reported as found</p>
                         </div>
+                        <!--Looking for the space in the code-->
                         <div *ngFor="let report of approvedReports" class="px-2 py-1">
                             <div *ngIf="report.type === 'found'" 
                                  class="bg-white/80 border border-green-100 rounded-lg p-4 hover:shadow-md transition-shadow duration-400 cursor-pointer">
@@ -151,6 +148,10 @@
                                   <div class="text-xs text-gray-500">
                                     <strong>Location:</strong> {{ report.location }}
                                   </div>
+                                  <div class="text-xs text-gray-500">
+                                    <strong>Contact:</strong> {{ report.contactInfo }}
+
+                                  </div>
                           
                                   <!-- Status Button -->
                                   <button 
@@ -158,6 +159,12 @@
                                     [ngClass]="report.approved ? 'bg-green-500' : 'bg-yellow-500'">
                                     {{ report.approved ? 'Approved' : 'Pending' }}
                                   </button>
+                                  <button *ngIf="report.solved"
+          class="bg-red-500 text-white px-3 py-1 rounded-full text-sm">
+    Solved
+  </button>
+                                  
+
                                 </div>
                           
                                 <!-- Right side: image -->
@@ -165,6 +172,9 @@
                                   <img [src]="report.imageUrl" alt="Item" class="w-32 h-32 object-cover rounded" />
                                 </div>
                               </div>
+                             
+            
+                      
                             </div>
                           </div>
                     </div>
@@ -182,25 +192,21 @@
                 </div>
 
             </div>
-            <!--Message Section-->
-        <div class="mt-2 ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 space-y-4" *ngIf="activeTab ==='messages'">
-            <div class="rounded-lg border text-card-foreground shadow-sm bg-white/60 backdrop-blur-sm border-indigo-100">
-                <div class="flex flex-col space-y-1.5 p-6 bg-gradient-to-r from-indigo-500 to-purple-500 text-white rounded-t-lg">
-                    <h3> 
-                        <i class="fa fa-commenting" arial-hidden="true"></i>
-                        Messages</h3>
-                    <p>Conversations about your lost and found items</p>
-                </div>
-                <div class="space-y-4 p-6">
-                    Where the message box will be created at
-                </div>
-            </div>
-        </div>
+ 
         </section>
+        <div class="bg-yellow-50 border-l-4 border-yellow-400 p-4 rounded-md shadow-sm">
+          <p class="text-gray-800 text-sm mb-2">
+            <strong>Note:</strong> If you have received your lost or found item:
+          </p>
+          <a href="mailto:admin@example.com" 
+             class="inline-block bg-blue-500 text-white px-4 py-2 rounded-lg shadow-md hover:bg-blue-600 hover:shadow-lg transition duration-300 ease-in-out">
+             Email the Admin
+          </a>
+        </div>
+        
+        
+        
     </div>
-      <button (click)="clearAll()">
-clear
-      </button>
 
 
 

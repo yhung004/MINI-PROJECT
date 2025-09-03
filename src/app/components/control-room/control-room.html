@@ -8,7 +8,7 @@
 <div class="p-6 bg-gradient-to-br from-gray-50 to-gray-100 min-h-screen">
     <!-- Stats -->
     <div class="grid grid-cols-2 md:grid-cols-3 gap-6 mb-10">
-      <div class="bg-white p-6 rounded-xl shadow hover:shadow-lg transition transform hover:-translate-y-1">
+      <div class="bg-white p-6 rounded-xl shadow hover:shadow-lg transition transform hover:-translate-y-1 cursor-pointer" (click)="setTab('total-users') ">
         <p class="text-sm text-gray-500">Total Users</p>
         <p class="text-2xl font-bold text-indigo-600">{{ stats.totalUsers }}</p>
       </div>
@@ -22,7 +22,7 @@
       </div>
       <div class="bg-white p-6 rounded-xl shadow hover:shadow-lg transition transform hover:-translate-y-1">
         <p class="text-sm text-gray-500">Reports Today</p>
-        <p class="text-2xl font-bold text-blue-500">{{ stats.today }}</p>
+        <p class="text-2xl font-bold text-blue-500">{{ stats.thisWeek }}</p>
       </div>
       <div class="bg-white p-6 rounded-xl shadow hover:shadow-lg transition transform hover:-translate-y-1">
         <p class="text-sm text-gray-500">This Week</p>
@@ -33,9 +33,16 @@
         <p class="text-2xl font-bold text-yellow-500">{{ stats.thisMonth }}</p>
       </div>
     </div>
+    <div class="w-full flex justify-end">
+      <button (click)="clearAll()"
+              class="px-4 py-2 bg-red-500 hover:bg-red-600 text-white rounded-lg shadow cursor-pointer duration-300">
+       <i class="fa fa-trash"></i> Clear All Data
+      </button>
+    </div>
+    
   
     <!-- Registered Users -->
-    <div class="mb-10">
+    <div class="mb-10" *ngIf="activeTab === 'total-users'">
       <h2 class="text-2xl font-bold mb-4 text-gray-800">Registered Users</h2>
       <div *ngIf="users.length; else noUsers">
         <div class="overflow-x-auto bg-white rounded-xl shadow">
@@ -46,6 +53,7 @@
                 <th class="p-3 text-left font-semibold text-gray-700">Email</th>
                 <th class="p-3 text-left font-semibold text-gray-700">ID</th>
                 <th class="p-3 text-left font-semibold text-gray-700">Number</th>
+                <th class="p-3 text-left font-semibold text-gray-700">Actions</th>
               </tr>
             </thead>
             <tbody>
@@ -54,9 +62,16 @@
                 <td class="p-3 border-t">{{ user.email }}</td>
                 <td class="p-3 border-t">{{ user.id }}</td>
                 <td class="p-3 border-t">{{ user.number }}</td>
+                <td class="p-3 border-t flex gap-2">
+                  <button (click)="deleteUser(user.id)"
+                          class="bg-red-500 hover:bg-red-600 text-white px-3 py-1 rounded cursor-pointer">
+                    Delete
+                  </button>
+                </td>
               </tr>
             </tbody>
           </table>
+          
         </div>
       </div>
       <ng-template #noUsers>
@@ -65,46 +80,54 @@
     </div>
   
     <!-- Reports -->
-    <div>
-      <h2 class="text-2xl font-bold mb-4 text-gray-800">Pending Reports</h2>
-      <div *ngFor="let report of reports" 
-           class="bg-white rounded-xl shadow hover:shadow-lg p-5 mb-6 transition transform hover:-translate-y-1"
-           [class.opacity-50]="report.approved">
-        
-        <div class="flex flex-col md:flex-row md:items-start gap-4">
-          <img *ngIf="report.imageUrl" 
-               [src]="report.imageUrl" 
-               alt="Item" 
-               class="w-full md:w-40 h-40 object-cover rounded-lg shadow" />
-  
-          <div class="flex-1">
-            <p class="text-lg font-semibold text-gray-800">{{ report.title }}</p>
-            <p class="text-sm text-gray-600 mb-2">{{ report.description }}</p>
-  
-            <div class="grid grid-cols-2 gap-2 text-sm text-gray-700 mb-4">
-              <p><strong>Type:</strong> {{ report.type }}</p>
-              <p><strong>Date:</strong> {{ report.dateReported | date }}</p>
-              <p><strong>Status:</strong> 
-                <span [class.text-green-600]="report.approved" 
-                      [class.text-red-600]="!report.approved">
-                  {{ report.approved ? 'Approved' : 'Pending' }}
-                </span>
-              </p>
-            </div>
-  
-            <div class="mt-2 flex gap-3" *ngIf="!report.approved">
-              <button (click)="approveReport(report.id)" 
-                      class="bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-lg shadow">
-                Approve
-              </button>
-              <button (click)="rejectReport(report.id)" 
-                      class="bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded-lg shadow">
-                Reject
-              </button>
-            </div>
-          </div>
-        </div>
+    <div *ngFor="let report of reports" 
+     class="bg-white rounded-xl shadow hover:shadow-lg p-5 mb-6 transition transform hover:-translate-y-1"
+     [class.opacity-50]="report.solved">
+
+  <div class="flex flex-col md:flex-row md:items-start gap-4">
+    <img *ngIf="report.imageUrl" 
+         [src]="report.imageUrl" 
+         alt="Item" 
+         class="w-full md:w-40 h-40 object-cover rounded-lg shadow" />
+
+    <div class="flex-1">
+      <p class="text-lg font-semibold text-gray-800">{{ report.title }}</p>
+      <p class="text-sm text-gray-600 mb-2">{{ report.description }}</p>
+
+      <div class="grid grid-cols-2 gap-2 text-sm text-gray-700 mb-4">
+        <p><strong>Type:</strong> {{ report.type }}</p>
+        <p><strong>Date:</strong> {{ report.dateReported | date }}</p>
+        <p><strong>Status:</strong> 
+          <span [class.text-green-600]="report.approved" 
+                [class.text-red-600]="!report.approved">
+            {{ report.approved ? 'Approved' : 'Pending' }}
+          </span>
+        </p>
       </div>
+
+      <!-- Action buttons -->
+      <div class="mt-2 flex gap-3" *ngIf="!report.approved">
+        <button (click)="approveReport(report.id)" 
+                class="bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-lg shadow cursor-pointer">
+          Approve
+        </button>
+        <button (click)="rejectReport(report.id)" 
+                class="bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded-lg shadow cursor-pointer">
+          Reject
+        </button>
+      </div>
+
+      <!-- ✅ Solved button: appears only after approval -->
+      <div class="mt-2 " *ngIf="report.approved && !report.solved ">
+        <button (click)="markAsSolved(report.id)" 
+                class="bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded-lg shadow cursor-pointer">
+          Solved
+        </button>
+      </div>
+
     </div>
   </div>
+</div>
+    </div>
+  
   
